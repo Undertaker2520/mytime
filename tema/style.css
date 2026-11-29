@@ -655,7 +655,7 @@ footer .mt-logo img {
 		.mt-fascia > p {
 			animation: mt-scorri linear both;
 			animation-timeline: scroll(root block);
-			animation-range: 0 1200px; /* parte dal primo scroll in cima alla pagina */
+			animation-range: 0 50vh; /* parte dal primo scroll e finisce dopo mezzo schermo, quando la fascia è ancora visibile */
 		}
 		.mt-numero-cifra {
 			animation: mt-sali-cifra linear both;
