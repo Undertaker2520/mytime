@@ -21,8 +21,8 @@ Tutto ciò che sul sito è scritto **[DA COMPLETARE: …]**. In ordine di priori
 
 **2. Prima di andare online**
 
-- [ ] Denominazione legale esatta, codice fiscale, sede legale (piè di pagina e Privacy)
-- [ ] La pagina Facebook è ancora gestita dall'associazione?
+- [ ] Codice fiscale e sede legale (piè di pagina e Privacy); denominazione legale: ASD MyTime
+- [x] La pagina Facebook è attiva (confermato il 2026-11-29)
 - [ ] Approvare le descrizioni degli otto corsi (proposte da Nicholas, pagina Corsi)
 - [ ] Per ogni corso: a chi è rivolto e nome dell'istruttore, con il suo consenso a pubblicarlo
 - [ ] Giorni, orari e punto di ritrovo di Fit & Walk; dettagli di My Time Performance (Home)

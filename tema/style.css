@@ -512,20 +512,17 @@ Text Domain: mytime
 	color: var(--wp--preset--color--accent-1); /* hot pink su nero 5:1 */
 }
 
-/* 5. "MY TIME" grande nel footer (decorativo, nascosto ai lettori di schermo). */
-.mt-wordmark {
-	margin-block: var(--wp--preset--spacing--50) 0 !important;
-	overflow: clip;
-	white-space: nowrap;
-	text-align: center;
-	font-size: clamp(2.5rem, 8vw, 6.5rem);
-	font-weight: 800;
-	line-height: 0.85;
-	letter-spacing: -0.04em;
-	color: var(--wp--preset--color--accent-1);
+/* Logo: piccolo nell'header, più grande nel piè di pagina. */
+.mt-logo {
+	display: block;
+	line-height: 0;
 }
-.mt-wordmark span {
-	display: inline-block;
+.mt-logo img {
+	width: 48px;
+	height: auto;
+}
+footer .mt-logo img {
+	width: 88px;
 }
 
 /* 6. Barra fissa Chiama / WhatsApp, solo su telefono. */
@@ -591,7 +588,7 @@ Text Domain: mytime
 	}
 }
 
-/* Animazioni a scorrimento (1, 2, 3, 5): ferme su Firefox e con "riduci movimento". */
+/* Animazioni a scorrimento (1, 2, 3): ferme su Firefox e con "riduci movimento". */
 @keyframes mt-accendi {
 	from {
 		color: color-mix(in srgb, var(--wp--preset--color--contrast) 52%, var(--wp--preset--color--base)) /* grigio di partenza a 3,2:1: leggibile anche prima di accendersi */;
@@ -605,12 +602,6 @@ Text Domain: mytime
 @keyframes mt-scorri {
 	to {
 		translate: -35% 0;
-	}
-}
-@keyframes mt-sali {
-	from {
-		opacity: 0;
-		translate: 0 100%;
 	}
 }
 @keyframes mt-sali-cifra {
@@ -646,16 +637,6 @@ Text Domain: mytime
 		.mt-numero:nth-child(2) .mt-numero-cifra { animation-range: entry 25% cover 40%; }
 		.mt-numero:nth-child(3) .mt-numero-cifra { animation-range: entry 40% cover 45%; }
 		.mt-numero:nth-child(4) .mt-numero-cifra { animation-range: entry 55% cover 50%; }
-		.mt-wordmark span {
-			animation: mt-sali linear both;
-			animation-timeline: view();
-			animation-range: entry 0% entry 70%;
-		}
-		.mt-wordmark span:nth-child(2) { animation-range: entry 8% entry 76%; }
-		.mt-wordmark span:nth-child(3) { animation-range: entry 16% entry 82%; }
-		.mt-wordmark span:nth-child(4) { animation-range: entry 24% entry 88%; }
-		.mt-wordmark span:nth-child(5) { animation-range: entry 32% entry 94%; }
-		.mt-wordmark span:nth-child(6) { animation-range: entry 40% entry 100%; }
 	}
 }
 

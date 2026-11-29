@@ -250,7 +250,7 @@ $pagine = array(
 					mt_h( 'Chiamaci o scrivici' )
 					. mt_p( 'Per informazioni su corsi, orari e iscrizioni: ti rispondiamo volentieri. Gli stessi numeri sono anche su WhatsApp.' )
 					. $bottoni_contatti
-					. mt_p( 'Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD My Time</a> [DA COMPLETARE: confermare che la pagina è ancora attiva]' )
+					. mt_p( 'Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD MyTime</a>' )
 					. mt_p( '[DA COMPLETARE: a chi corrispondono i due numeri]', true )
 				),
 				$mappa,

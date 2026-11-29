@@ -37,7 +37,7 @@ Nicholas lavora a tempo pieno e sta preparando due esami universitari (gennaio�
 
 ## Design
 
-- **Logo**: cerchio **nero** con il monogramma "MT" stilizzato in **rosa/magenta e bianco**, scritta "MY TIME" sotto. File: `assets/logo.png` (versione ricevuta su WhatsApp, a bassa risoluzione: usarla come segnaposto e chiedere l'originale o un SVG). Esiste anche una versione precedente con il monogramma viola (foto profilo Facebook): non usarla.
+- **Logo**: cerchio **nero** con il monogramma "MT" stilizzato in **rosa/magenta e bianco**, scritta "MY TIME" sotto. File: `tema/assets/logo.png`, 150×150 con lo sfondo trasparente (versione ricevuta in chat, a bassa risoluzione: usarla come segnaposto e chiedere l'originale o un SVG). Esiste anche una versione precedente con il monogramma viola (foto profilo Facebook): non usarla.
 - **Palette** (decisione di Nicholas, 2026-11-21): sfondo **nero** con testo **bianco** e accenti **hot pink** `#FF2D95` per dare risalto (tema scuro). Lo sfondo della pagina è un gradiente di nero non troppo intenso, da `#2C2C2C` in alto a `#1A1A1A` in basso, fisso rispetto allo schermo; grigio scuro `#363636` per gli sfondi di card e sezioni, rosa chiaro `#FF8AC2` per il passaggio del mouse sui link. Niente altri colori (i colori dei corsi dei volantini non si usano più). L'hot pink sul gradiente arriva a 4:1: va bene per testi grandi e grafica, non per testi piccoli. Sui pulsanti hot pink il testo è nero (5:1), mai bianco (3,5:1). Verificare sempre i contrasti WCAG AA.
 - Tono **allegro ed energico ma ordinato**, come i volantini: "Movimento · Energia · Divertimento". È un'associazione per persone di tutte le età, non una palestra aggressiva.
 - Mobile-first: la maggior parte delle visite arriverà da telefono, spesso da Instagram.
@@ -69,7 +69,7 @@ Tutto ciò che manca va scritto come **[DA COMPLETARE: descrizione]**, ben visib
 - "Il movimento è una forma di felicità" (volantino)
 
 ### Associazione
-- Nome: **ASD My Time** [DA COMPLETARE: denominazione legale esatta]
+- Nome: **ASD My Time**; denominazione legale **ASD MyTime** (Nicholas, 2026-11-29)
 - Codice fiscale: [DA COMPLETARE]
 - Sede legale: [DA COMPLETARE]
 
@@ -77,7 +77,7 @@ Tutto ciò che manca va scritto come **[DA COMPLETARE: descrizione]**, ben visib
 - Telefono: 347 2177602 · 345 1584374 (pubblicati dal Comune di Capannori; indicare a chi corrispondono [DA COMPLETARE])
 - Email: mytime.asd@libero.it
 - Instagram: https://www.instagram.com/mytime.sd/
-- Facebook: https://www.facebook.com/profile.php?id=100063509229571 [DA COMPLETARE: confermare che la pagina è ancora gestita dall'associazione]
+- Facebook: https://www.facebook.com/profile.php?id=100063509229571 (pagina attiva, confermato da Nicholas il 2026-11-29)
 - WhatsApp: gli stessi due numeri del telefono (conferma di Nicholas, 2026-11-15)
 
 ### Sedi

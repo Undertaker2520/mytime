@@ -1,3 +1,2 @@
-Salva qui il logo originale ricevuto su WhatsApp con il nome logo.png
-(l immagine vera, non lo screenshot della chat).
-Se l associazione ha una versione in alta risoluzione o SVG, mettila qui al suo posto.
+Il logo usato dal sito è in tema/assets/logo.png (150x150, sfondo trasparente).
+Se l associazione ha una versione in alta risoluzione o SVG, sostituisci quel file.
