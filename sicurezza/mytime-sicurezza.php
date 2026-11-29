@@ -127,3 +127,55 @@ add_action(
 	},
 	1
 );
+
+/*
+ * Prenota online (Events Manager).
+ */
+
+// Nel modulo di prenotazione: dichiarazione obbligatoria (maggiorenne, o genitore che prenota per un minore) e un campo trappola per i bot.
+add_action(
+	'em_booking_form_after_user_details',
+	function () {
+		?>
+		<p class="mt-dichiarazione">
+			<label><input type="checkbox" name="mt_dichiarazione" value="1" required> Ho almeno 18 anni, oppure sono il genitore e prenoto per mio figlio o mia figlia (scrivi il suo nome nel commento).</label>
+		</p>
+		<p class="mt-trappola" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+			<label>Lascia vuoto <input type="text" name="mt_sito" value="" tabindex="-1" autocomplete="off"></label>
+		</p>
+		<?php
+	}
+);
+add_filter(
+	'em_booking_validate',
+	function ( $valida, $booking ) {
+		if ( ! empty( $_REQUEST['mt_sito'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- il modulo ha già il nonce di Events Manager
+			$booking->add_error( 'Prenotazione non riuscita. Riprova oppure chiamaci.' );
+			return false;
+		}
+		if ( empty( $_REQUEST['mt_dichiarazione'] ) && ! is_user_logged_in() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$booking->add_error( 'Conferma di avere almeno 18 anni oppure di prenotare come genitore.' );
+			return false;
+		}
+		return $valida;
+	},
+	10,
+	2
+);
+
+// Chi si iscrive prenotando non usa il pannello di WordPress: niente barra in alto e niente wp-admin (rimanda alle sue prenotazioni).
+add_filter(
+	'show_admin_bar',
+	function ( $mostra ) {
+		return current_user_can( 'edit_posts' ) ? $mostra : false;
+	}
+);
+add_action(
+	'admin_init',
+	function () {
+		if ( ! current_user_can( 'edit_posts' ) && ! wp_doing_ajax() && ! ( defined( 'DOING_CRON' ) && DOING_CRON ) ) {
+			wp_safe_redirect( home_url( '/le-mie-prenotazioni/' ) );
+			exit;
+		}
+	}
+);
