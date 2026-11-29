@@ -13,7 +13,7 @@ Tutto ciò che sul sito è scritto **[DA COMPLETARE: …]**. In ordine di priori
 - [ ] Logo originale in alta risoluzione o SVG (va in `assets/`)
 - [x] WhatsApp: stessi numeri del telefono
 - [ ] A chi corrispondono 347 2177602 e 345 1584374
-- [ ] Indirizzi delle palestre di Camigliano e Lunata, e quindi i link a Google Maps e le posizioni delle palestre sulla mappa (pattern Mappa e distanza)
+- [x] Indirizzi delle palestre di Camigliano e Lunata (link a Google Maps e posizioni sulla mappa aggiornati il 2026-11-29)
 - [ ] Conferma che Balli di gruppo, Danza del ventre e Hip hop quest'anno non ci sono
 - [ ] Step e Stretching sono attivi? Dove e quando? (pagina Corsi)
 - [ ] Tariffe dei corsi My Time e documenti per l'iscrizione, per esempio il certificato medico (pagina Iscrizioni e costi)
@@ -25,7 +25,7 @@ Tutto ciò che sul sito è scritto **[DA COMPLETARE: …]**. In ordine di priori
 - [ ] La pagina Facebook è ancora gestita dall'associazione?
 - [ ] Approvare le descrizioni degli otto corsi (proposte da Nicholas, pagina Corsi)
 - [ ] Per ogni corso: a chi è rivolto e nome dell'istruttore, con il suo consenso a pubblicarlo
-- [ ] Descrizione di Fit & Walk e dettagli di My Time Performance (Home)
+- [ ] Giorni, orari e punto di ritrovo di Fit & Walk; dettagli di My Time Performance (Home)
 - [ ] Foto vere da usare al posto dei segnaposto Pexels (vedi "Foto segnaposto"); per i minori serve il consenso scritto dei genitori
 - [ ] Rilettura dell'informativa Privacy (ora è una bozza), con hosting e tempi di conservazione dei log
 

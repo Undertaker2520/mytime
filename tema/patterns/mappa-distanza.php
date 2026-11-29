@@ -7,7 +7,7 @@
  */
 ?>
 <!-- wp:html -->
-<div class="mt-mappa" data-sedi='[{"nome":"Camigliano","lat":43.8835,"lon":10.6020},{"nome":"Lunata","lat":43.8565,"lon":10.5681}]'>
+<div class="mt-mappa" data-sedi='[{"nome":"Camigliano","lat":43.8695,"lon":10.6059},{"nome":"Lunata","lat":43.8553,"lon":10.5716}]'>
 	<form class="mt-mappa-form">
 		<label for="mt-mappa-indirizzo">Il tuo indirizzo</label>
 		<div class="mt-mappa-campo">
@@ -17,7 +17,7 @@
 	</form>
 	<ul class="mt-mappa-risultati" aria-live="polite"></ul>
 	<div class="mt-mappa-area"></div>
-	<p class="mt-mappa-nota">Mappa e ricerca degli indirizzi sono di OpenStreetMap, che riceve il tuo indirizzo IP e l'indirizzo che cerchi (vedi la <a href="/privacy/">Privacy</a>). [DA COMPLETARE: le posizioni delle palestre sono approssimative (centro del paese), da sostituire con quelle vere quando arrivano gli indirizzi]</p>
+	<p class="mt-mappa-nota">Mappa e ricerca degli indirizzi sono di OpenStreetMap, che riceve il tuo indirizzo IP e l'indirizzo che cerchi (vedi la <a href="/privacy/">Privacy</a>).</p>
 	<noscript><p>Per usare la mappa serve JavaScript. Gli indirizzi delle palestre sono in <a href="/sedi-e-orari/">Sedi e orari</a>.</p></noscript>
 </div>
 <!-- /wp:html -->

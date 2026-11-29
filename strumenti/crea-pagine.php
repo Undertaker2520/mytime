@@ -81,8 +81,13 @@ function mt_corso( $nome, $ancora, $colore, $foto, $descrizione, $dove ) {
 		$c
 	);
 }
-function mt_sede( $nome, $tipo, $foto ) {
-	$c = str_replace( array( '<h2 class="wp-block-heading">Camigliano</h2>', 'Palestrina della scuola primaria' ), array( "<h2 class=\"wp-block-heading\">$nome</h2>", $tipo ), mt_pattern( 'scheda-sede' ) );
+function mt_sede( $nome, $tipo, $foto, $indirizzo ) {
+	$maps = 'https://www.google.com/maps/search/?api=1&amp;query=' . rawurlencode( $indirizzo );
+	$c    = str_replace(
+		array( '<h2 class="wp-block-heading">Camigliano</h2>', 'Palestrina della scuola primaria', '<strong>Indirizzo:</strong> [DA COMPLETARE]', '<a href="#">Apri in Google Maps</a> [DA COMPLETARE: link alla mappa]' ),
+		array( "<h2 class=\"wp-block-heading\">$nome</h2>", $tipo, "<strong>Indirizzo:</strong> $indirizzo", "<a href=\"$maps\">Apri in Google Maps</a>" ),
+		mt_pattern( 'scheda-sede' )
+	);
 	return preg_replace( '#(<div class="wp-block-group mt-scheda-sede[^>]*>)#', "$1\n" . mt_img( mt_foto( $foto ) ), $c, 1 );
 }
 function mt_orari( $sede, $righe ) {
@@ -125,8 +130,8 @@ $lunata = array(
 );
 $periodo = 'I corsi fanno parte dei corsi sportivi comunali del Comune di Capannori e durano dal 1° ottobre al 30 aprile.';
 $invito  = mt_pattern( 'invito-contatti' );
-$sede_c  = mt_sede( 'Camigliano', 'Palestrina della scuola primaria', 'sede-camigliano' );
-$sede_l  = mt_sede( 'Lunata', 'Palestra della scuola primaria', 'sede-lunata' );
+$sede_c  = mt_sede( 'Camigliano', 'Palestrina della scuola primaria', 'sede-camigliano', 'Via delle Pianacce, 55012 Camigliano, Capannori (LU)' );
+$sede_l  = mt_sede( 'Lunata', 'Palestra della scuola primaria', 'sede-lunata', 'Via del Casalino 18, 55012 Lunata, Capannori (LU)' );
 
 // Apertura con foto (velatura al 70% come nel pattern).
 $foto_ap  = mt_foto( 'apertura' );
@@ -178,7 +183,7 @@ $pagine = array(
 		. mt_pattern( 'manifesto' )
 		. mt_h( 'Dove ci trovi' ) . mt_griglia( $sede_c . $sede_l, 2, '20rem' ) . mt_bottone( 'Vedi tutti gli orari', '/sedi-e-orari/', true )
 		. mt_h( 'Altre proposte' ) . mt_griglia(
-			mt_proposta( 'Fit &amp; Walk', '[DA COMPLETARE: descrizione]' )
+			mt_proposta( 'Fit &amp; Walk', 'Allenamenti in gruppo sulle Mura di Lucca, con al centro la camminata e cuffie collegate tra loro. [DA COMPLETARE: giorni, orari e punto di ritrovo]' )
 			. mt_proposta( 'My Time Focus', 'Allenamento in piccoli gruppi, da 3 a 6 persone, personalizzato.' )
 			. mt_proposta( 'My Time Performance', 'Per aumentare e migliorare le proprie capacità. [DA COMPLETARE: dettagli]' ),
 			3,

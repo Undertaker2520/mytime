@@ -81,8 +81,8 @@ Tutto ciò che manca va scritto come **[DA COMPLETARE: descrizione]**, ben visib
 - WhatsApp: gli stessi due numeri del telefono (conferma di Nicholas, 2026-11-15)
 
 ### Sedi
-1. **Camigliano** – palestrina della scuola primaria. Indirizzo: [DA COMPLETARE]
-2. **Lunata** – palestra della scuola primaria. Indirizzo: [DA COMPLETARE]
+1. **Camigliano** – palestrina della scuola primaria (Istituto Comprensivo Camigliano). Indirizzo: Via delle Pianacce, 55012 Camigliano, Capannori (LU)
+2. **Lunata** – palestra della scuola primaria. Indirizzo: Via del Casalino 18, 55012 Lunata, Capannori (LU)
 
 ### Orari 2026-2027 (dai volantini dell'associazione)
 
@@ -113,7 +113,7 @@ Per ogni corso: descrizione breve (2–3 righe, da proporre e far approvare), a 
 Corsi attivi: Zumba, Pilates, Aerofantasy, Allenamento funzionale, GAG (gambe, addominali, glutei), Step GAG, HIIT GAG, Tonificazione. Il volantino generale dei corsi comunali cita anche Step e Stretching: [DA COMPLETARE: confermare se sono attivi e dove].
 
 ### Altre proposte (dal volantino generale)
-- **Fit & Walk** [DA COMPLETARE: descrizione]
+- **Fit & Walk**: allenamenti in gruppo sulle Mura di Lucca, con focus sulla camminata e cuffie collegate tra loro (Nicholas, 2026-11-29) [DA COMPLETARE: giorni, orari e punto di ritrovo]
 - **My Time Focus**: lavoro in piccoli gruppi da 3 a 6 persone, personalizzato
 - **My Time Performance**: per aumentare e migliorare le proprie capacità [DA COMPLETARE: dettagli]
 
