@@ -528,6 +528,12 @@ Text Domain: mytime
 footer .mt-logo img {
 	width: 72px;
 }
+/* Pagine di solo testo (Privacy, altre proposte): titolo e testo in una colonna centrata, non schiacciati a sinistra. */
+.mt-pagina-testo main :is(.wp-block-post-title, .wp-block-post-content > :not(.alignfull)) {
+	max-width: 46rem;
+	margin-inline: auto !important;
+}
+
 /* Altre proposte: "Scopri di più" in fondo alla card, alla stessa altezza in tutte. */
 .mt-proposta {
 	display: flex;

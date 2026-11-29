@@ -46,7 +46,7 @@ Nicholas lavora a tempo pieno e sta preparando due esami universitari (gennaioâ€
 
 ## Struttura
 
-Pagine (menu in quest'ordine):
+Pagine (menu in quest'ordine; dal 2026-11-29 la Home non Ã¨ nel menu, ci si arriva dal logo):
 
 1. **Home**: apertura con il motto, anteprima dei corsi, le due sedi, le "altre proposte", invito a contattarci.
 2. **Corsi**: una scheda per corso (pattern "Scheda corso").

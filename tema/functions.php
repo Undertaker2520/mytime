@@ -34,6 +34,17 @@ add_action(
 	}
 );
 
+// Pagine di solo testo: colonna di lettura centrata (vedi style.css, .mt-pagina-testo).
+add_filter(
+	'body_class',
+	function ( $classi ) {
+		if ( is_page( array( 'privacy', 'fit-and-walk', 'my-time-focus', 'my-time-performance' ) ) ) {
+			$classi[] = 'mt-pagina-testo';
+		}
+		return $classi;
+	}
+);
+
 // Solo la prima immagine della pagina (la foto dell'Apertura o della prima scheda) si carica subito; le altre quando servono.
 add_filter(
 	'wp_omit_loading_attr_threshold',
