@@ -22,12 +22,15 @@ function mt_pattern( $slug ) {
 	}
 	return $p['content'];
 }
+// Le foto vere dell'associazione ("Foto My Time: …") hanno la precedenza sui segnaposto.
 function mt_foto( $nome ) {
-	$a = get_posts( array( 'post_type' => 'attachment', 'title' => 'Segnaposto Pexels: ' . $nome, 'numberposts' => 1, 'post_status' => 'inherit' ) );
-	if ( ! $a ) {
-		WP_CLI::error( "Foto mancante nella Libreria media: Segnaposto Pexels: $nome" );
+	foreach ( array( 'Foto My Time: ', 'Segnaposto Pexels: ' ) as $prefisso ) {
+		$a = get_posts( array( 'post_type' => 'attachment', 'title' => $prefisso . $nome, 'numberposts' => 1, 'post_status' => 'inherit' ) );
+		if ( $a ) {
+			return $a[0]->ID;
+		}
 	}
-	return $a[0]->ID;
+	WP_CLI::error( "Foto mancante nella Libreria media: Foto My Time: $nome (o Segnaposto Pexels: $nome)" );
 }
 function mt_h( $testo, $livello = 2 ) {
 	$attr = 2 === $livello ? '' : ' {"level":' . $livello . '}';

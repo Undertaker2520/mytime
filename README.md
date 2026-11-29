@@ -46,15 +46,15 @@ Finché l'associazione non manda le sue foto, il sito usa foto gratuite di [Pexe
 | Zumba | [5936039](https://www.pexels.com/photo/group-of-people-in-a-fitness-class-5936039/) | David Awokoya |
 | Pilates | [25596885](https://www.pexels.com/photo/women-stretching-on-yoga-mats-at-gym-25596885/) | Ahmet Kurt |
 | Aerofantasy | [12086684](https://www.pexels.com/photo/women-dancing-in-the-hall-12086684/) | Wellness Gallery Catalyst Foundation |
-| Allenamento funzionale | [6339345](https://www.pexels.com/photo/people-in-the-fitness-center-doing-jumping-jacks-6339345/) | Pavel Danilyuk |
+| Allenamento funzionale | sostituita con una foto dell'associazione (2026-11-29) | – |
 | GAG | [864091](https://www.pexels.com/photo/woman-wearing-white-and-black-sweat-suit-doing-curl-ups-864091/) | Andrea Piacquadio |
 | Step GAG | [6285206](https://www.pexels.com/photo/a-person-doing-exercise-6285206/) | Gustavo Fring |
-| HIIT GAG | [6339341](https://www.pexels.com/photo/a-group-of-people-running-in-place-6339341/) | Pavel Danilyuk |
+| HIIT GAG | sostituita con una foto dell'associazione (2026-11-29) | – |
 | Tonificazione | [903171](https://www.pexels.com/photo/women-having-exercise-using-dumbbells-903171/) | Andrea Piacquadio |
 | Sede Camigliano | [7186312](https://www.pexels.com/photo/shiny-floor-in-gym-7186312/) | cottonbro studio |
 | Sede Lunata | [7201151](https://www.pexels.com/photo/wooden-floors-inside-a-gym-7201151/) | cottonbro studio |
 
-Nella Libreria media si riconoscono dal titolo "Segnaposto Pexels: …".
+Nella Libreria media si riconoscono dal titolo "Segnaposto Pexels: …". Le foto vere si caricano con il titolo "Foto My Time: …" e lo stesso nome (per esempio "Foto My Time: zumba"): `strumenti/crea-pagine.php` le preferisce ai segnaposto.
 
 ## Avvio in locale
 
