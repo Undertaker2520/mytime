@@ -116,6 +116,15 @@ function mt_pagina_proposta( $intro, $dove_quando ) {
 		. mt_h( 'Per chi' ) . mt_p( '[DA COMPLETARE: a chi è rivolta, età e livello]' )
 		. mt_h( 'Costi' ) . mt_p( '[DA COMPLETARE]' );
 }
+// Pagina di un istruttore: tutto ciò che serve va chiesto a lui o a lei, niente testi inventati.
+function mt_pagina_istruttore( $nome, $wa, $numero ) {
+	$bottoni = "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"tel:+$wa\">Chiama</a></div>\n<!-- /wp:button -->\n\n<!-- wp:button {\"className\":\"is-style-outline\"} -->\n<div class=\"wp-block-button is-style-outline\"><a class=\"wp-block-button__link wp-element-button\" href=\"https://wa.me/$wa?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi\">Scrivi</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n";
+	return mt_p( "[DA COMPLETARE: presentazione di $nome in due o tre righe, e una foto con il suo consenso]" )
+		. mt_p( "Telefono e WhatsApp: <a href=\"tel:+$wa\">$numero</a>" ) . $bottoni
+		. mt_h( 'Corsi' ) . mt_p( '[DA COMPLETARE: quali corsi tiene e in quale palestra]' )
+		. mt_h( 'Esperienza' ) . mt_p( '[DA COMPLETARE: da quanti anni insegna, dove, con chi]' )
+		. mt_h( 'Curriculum' ) . mt_p( '[DA COMPLETARE: diplomi, brevetti e corsi di formazione]' );
+}
 
 // Dati: gli stessi pubblicati sul sito. Gli orari sono anche nelle tabelle delle sedi.
 $corsi = array(
@@ -251,8 +260,7 @@ $pagine = array(
 					mt_h( 'Chiamaci o scrivici' )
 					. mt_p( 'Per informazioni su corsi, orari e iscrizioni: ti rispondiamo volentieri.' )
 					. $bottoni_contatti
-					. mt_p( 'Telefono e WhatsApp: <a href="tel:+393472177602">347 2177602</a> · <a href="tel:+393451584374">345 1584374</a><br>Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD MyTime</a>' )
-					. mt_p( '[DA COMPLETARE: a chi corrispondono i due numeri]', true )
+					. mt_p( 'Telefono e WhatsApp: <a href="/fabiana/">Fabiana</a> <a href="tel:+393472177602">347 2177602</a> · <a href="/thomas/">Thomas</a> <a href="tel:+393451584374">345 1584374</a><br>Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD MyTime</a>' )
 				),
 				$mappa,
 			)
@@ -261,6 +269,8 @@ $pagine = array(
 	'fit-and-walk'        => array( 'Fit & Walk', mt_pagina_proposta( 'Allenamenti in gruppo sulle Mura di Lucca, con al centro la camminata e cuffie collegate tra loro.', '[DA COMPLETARE: giorni, orari e punto di ritrovo sulle Mura]' ) . $invito ),
 	'my-time-focus'       => array( 'My Time Focus', mt_pagina_proposta( 'Allenamento in piccoli gruppi, da 3 a 6 persone, personalizzato.', '[DA COMPLETARE: dove e quando]' ) . $invito ),
 	'my-time-performance' => array( 'My Time Performance', mt_pagina_proposta( 'Per aumentare e migliorare le proprie capacità. [DA COMPLETARE: dettagli]', '[DA COMPLETARE: dove e quando]' ) . $invito ),
+	'fabiana'             => array( 'Fabiana', mt_pagina_istruttore( 'Fabiana', '393472177602', '347 2177602' ) . $invito ),
+	'thomas'              => array( 'Thomas', mt_pagina_istruttore( 'Thomas', '393451584374', '345 1584374' ) . $invito ),
 );
 
 foreach ( $pagine as $slug => list( $titolo, $contenuto ) ) {

@@ -38,7 +38,7 @@ add_action(
 add_filter(
 	'body_class',
 	function ( $classi ) {
-		if ( is_page( array( 'privacy', 'fit-and-walk', 'my-time-focus', 'my-time-performance' ) ) ) {
+		if ( is_page( array( 'privacy', 'fit-and-walk', 'my-time-focus', 'my-time-performance', 'fabiana', 'thomas' ) ) ) {
 			$classi[] = 'mt-pagina-testo';
 		}
 		return $classi;

@@ -75,7 +75,7 @@ Tutto ciò che manca va scritto come **[DA COMPLETARE: descrizione]**, ben visib
 - Sede legale: [DA COMPLETARE]
 
 ### Contatti
-- Telefono: 347 2177602 · 345 1584374 (pubblicati dal Comune di Capannori; indicare a chi corrispondono [DA COMPLETARE])
+- Telefono: 347 2177602 (Fabiana) · 345 1584374 (Thomas), pubblicati dal Comune di Capannori (nomi da Nicholas, 2026-11-29). Pagine dedicate /fabiana/ e /thomas/ con esperienza e curriculum [DA COMPLETARE], da pubblicare con il loro consenso.
 - Email: mytime.asd@libero.it
 - Instagram: https://www.instagram.com/mytime.sd/
 - Facebook: https://www.facebook.com/profile.php?id=100063509229571 (pagina attiva, confermato da Nicholas il 2026-11-29)
