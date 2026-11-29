@@ -28,7 +28,7 @@ Tutto ciò che sul sito è scritto **[DA COMPLETARE: …]**. In ordine di priori
 - [ ] Per ogni corso: a chi è rivolto e nome dell'istruttore, con il suo consenso a pubblicarlo
 - [ ] Giorni, orari e punto di ritrovo di Fit & Walk; dettagli di My Time Performance (Home)
 - [ ] Foto vere da usare al posto dei segnaposto Pexels (vedi "Foto segnaposto"); per i minori serve il consenso scritto dei genitori
-- [ ] Rilettura dell'informativa Privacy (ora è una bozza), con hosting e tempi di conservazione dei log
+- [ ] Rilettura dell'informativa Privacy (ora è una bozza, con le prenotazioni online): hosting, tempi di conservazione dei log e delle prenotazioni
 
 **3. Per la messa in sicurezza**
 
@@ -125,9 +125,17 @@ Sessione 2 (2026-11-29):
 - Le notifiche all'associazione (nuova prenotazione, nuovo utente) vanno all'email dell'amministratore WordPress: su OVH impostare **mytime.asd@libero.it** in Impostazioni → Generali, oppure in Eventi → Impostazioni → Email.
 - In locale restano 3 prenotazioni e 3 utenti di prova (`prova@`, `prova2@`, `prova3@example.test`).
 
+Sessione 3 (2026-11-29), regole in `sicurezza/mytime-sicurezza.php`, sezione "Prenota online":
+- Casella obbligatoria nel modulo: "Ho almeno 18 anni, oppure sono il genitore e prenoto per mio figlio o mia figlia". Chi ha già un account e ha fatto l'accesso non la rivede.
+- Antispam senza servizi esterni: un campo nascosto ("trappola") che le persone non vedono e i bot compilano; se è pieno la prenotazione viene rifiutata.
+- Iscritti (ruolo Sottoscrittore): niente barra di WordPress e niente pannello; chi apre `/wp-admin` torna a "Le mie prenotazioni".
+- Provato: senza casella → errore; con la trappola compilata → errore; normale → prenotazione confermata.
+- Privacy riscritta con `strumenti/privacy.php` (solo in locale): visite senza cookie, dati delle prenotazioni e perché, account, minori, conservazione, cookie tecnici solo per chi accede, mappa, diritti. **Bozza da far verificare**; [DA COMPLETARE] per quanto si tengono le prenotazioni dopo il 30 aprile.
+- Controllato: chi visita o prenota non riceve nessun cookie.
+
 Da fare, una sessione alla volta:
 1. ~~Lezioni ricorrenti, testi in italiano, email~~ fatto nella sessione 2.
-2. Registrazione: ruolo base senza pannello, casella di consenso privacy, casella "prenoto per un minore come genitore", antispam con campo nascosto. Privacy riscritta (dati raccolti, finalità, conservazione, cancellazione) e cookie tecnici spiegati.
+2. ~~Registrazione, consenso, minori, antispam, Privacy~~ fatto nella sessione 3.
 3. Pulsante "Prenota online" accanto a Chiama e Scrivi (apertura, invito, Contatti, barra su telefono) e grafica delle pagine di prenotazione.
 4. Controlli: Lighthouse sulle pagine di prenotazione, dichiarazione di accessibilità, invio delle email da OVH, 2FA per amministratore ed editori.
 
