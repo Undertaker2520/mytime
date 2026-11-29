@@ -164,24 +164,16 @@ $avvisi = '<!-- wp:query {"queryId":1,"query":{"perPage":3,"pages":0,"offset":0,
 <!-- /wp:query -->
 
 ';
-// Contatti: per ogni numero, Chiama e WhatsApp (l'invito a fine pagina ha solo Chiama e Scrivi).
+// Contatti: gli stessi pulsanti di tutto il sito (Chiama e Scrivi sul 347); i due numeri sono scritti nel testo.
 $bottoni_contatti = '
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 	<!-- wp:button -->
-	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393472177602">Chiama 347 2177602</a></div>
+	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393472177602">Chiama</a></div>
 	<!-- /wp:button -->
 
 	<!-- wp:button {"className":"is-style-outline"} -->
-	<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393472177602?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 347 2177602</a></div>
-	<!-- /wp:button -->
-
-	<!-- wp:button -->
-	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393451584374">Chiama 345 1584374</a></div>
-	<!-- /wp:button -->
-
-	<!-- wp:button {"className":"is-style-outline"} -->
-	<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393451584374?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 345 1584374</a></div>
+	<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393472177602?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">Scrivi</a></div>
 	<!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -248,9 +240,9 @@ $pagine = array(
 			array(
 				mt_scheda_contatti(
 					mt_h( 'Chiamaci o scrivici' )
-					. mt_p( 'Per informazioni su corsi, orari e iscrizioni: ti rispondiamo volentieri. Gli stessi numeri sono anche su WhatsApp.' )
+					. mt_p( 'Per informazioni su corsi, orari e iscrizioni: ti rispondiamo volentieri.' )
 					. $bottoni_contatti
-					. mt_p( 'Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD MyTime</a>' )
+					. mt_p( 'Telefono e WhatsApp: <a href="tel:+393472177602">347 2177602</a> · <a href="tel:+393451584374">345 1584374</a><br>Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a><br>Facebook: <a href="https://www.facebook.com/profile.php?id=100063509229571">ASD MyTime</a>' )
 					. mt_p( '[DA COMPLETARE: a chi corrispondono i due numeri]', true )
 				),
 				$mappa,

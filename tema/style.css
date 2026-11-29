@@ -91,6 +91,10 @@ Text Domain: mytime
 	font-weight: 700;
 	font-size: var(--wp--preset--font-size--large);
 }
+/* Niente bordo bianco al clic del mouse; con la tastiera il bordo di focus resta. */
+.wp-block-details summary:focus:not(:focus-visible) {
+	outline: none;
+}
 .wp-block-details summary::-webkit-details-marker {
 	display: none;
 }
@@ -522,7 +526,11 @@ Text Domain: mytime
 	height: auto;
 }
 footer .mt-logo img {
-	width: 88px;
+	width: 72px;
+}
+/* Colonne del piè di pagina: titoletto e testo con la stessa distanza in tutte e tre. */
+.mt-footer-colonne .wp-block-column > * + * {
+	margin-block-start: 0.5rem;
 }
 
 /* 6. Barra fissa Chiama / WhatsApp, solo su telefono. */
