@@ -51,8 +51,8 @@ Finché l'associazione non manda le sue foto, il sito usa foto gratuite di [Pexe
 | Step GAG | [6285206](https://www.pexels.com/photo/a-person-doing-exercise-6285206/) | Gustavo Fring |
 | HIIT GAG | sostituita con una foto dell'associazione (2026-11-29) | – |
 | Tonificazione | [903171](https://www.pexels.com/photo/women-having-exercise-using-dumbbells-903171/) | Andrea Piacquadio |
-| Sede Camigliano | [7186312](https://www.pexels.com/photo/shiny-floor-in-gym-7186312/) | cottonbro studio |
-| Sede Lunata | [7201151](https://www.pexels.com/photo/wooden-floors-inside-a-gym-7201151/) | cottonbro studio |
+| Sede Camigliano | sostituita con una foto dell'associazione (2026-11-29) | – |
+| Sede Lunata | sostituita con una foto dell'associazione (2026-11-29) | – |
 
 Nella Libreria media si riconoscono dal titolo "Segnaposto Pexels: …". Le foto vere si caricano con il titolo "Foto My Time: …" e lo stesso nome (per esempio "Foto My Time: zumba"): `strumenti/crea-pagine.php` le preferisce ai segnaposto.
 
