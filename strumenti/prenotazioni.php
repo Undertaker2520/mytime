@@ -34,6 +34,7 @@ foreach ( array(
 	'dbem_bookings_registration_disable'  => 0,
 	'dbem_bookings_double'                => 0,
 	'dbem_bookings_user_cancellation'     => 1,
+	'dbem_search_form_geo'                => 0, // niente ricerca "Vicino a…": usa Google
 	'dbem_gmap_is_active'                 => 0, // niente Google Maps: nessuna risorsa di terze parti (la mappa nostra è in Contatti)
 	'dbem_bookings_currency'              => 'EUR',
 	'dbem_time_format'                    => 'H:i',
@@ -62,28 +63,79 @@ function mt_luogo( $nome, $indirizzo, $citta, $lat, $lon ) {
 	WP_CLI::log( "$nome → luogo {$l->location_id}" );
 	return $l->location_id;
 }
-$lunata = mt_luogo( 'Palestra di Lunata', 'Via del Casalino 18', 'Lunata, Capannori', 43.8553, 10.5716 );
-mt_luogo( 'Palestrina di Camigliano', 'Via delle Pianacce', 'Camigliano, Capannori', 43.8695, 10.6059 );
+$lunata     = mt_luogo( 'Palestra di Lunata', 'Via del Casalino 18', 'Lunata, Capannori', 43.8553, 10.5716 );
+$camigliano = mt_luogo( 'Palestrina di Camigliano', 'Via delle Pianacce', 'Camigliano, Capannori', 43.8695, 10.6059 );
 
-// Lezione di prova per controllare il flusso; le serie vere si creano dal pannello (Eventi → Aggiungi evento → Ricorrente).
-$nome = 'Zumba a Lunata (prova)';
-$c    = get_posts( array( 'post_type' => 'event', 'title' => $nome, 'post_status' => 'any', 'numberposts' => 1 ) );
-$e    = $c ? em_get_event( $c[0]->ID, 'post_id' ) : new EM_Event();
-$e->event_name       = $nome;
-$e->post_content     = 'Lezione di prova per controllare le prenotazioni. [DA COMPLETARE: durata delle lezioni e numero di posti]';
-$e->event_start_date = '2026-12-01';
-$e->event_end_date   = '2026-12-01';
-$e->event_start_time = '20:00:00';
-$e->event_end_time   = '21:00:00';
-$e->location_id      = $lunata;
-$e->event_rsvp       = 1;
-$e->event_spaces     = 20; // shortcut: 20 posti provvisori, da sostituire con il numero vero
-$e->post_status      = 'publish';
-$e->force_status     = 'publish';
-if ( ! $e->get_tickets()->tickets ) {
+// Serie settimanali dal 1° dicembre 2026 al 30 aprile 2027 (gli stessi orari delle tabelle in Sedi e orari).
+// Giorni: 1 lunedì, 2 martedì, 3 mercoledì, 4 giovedì, 5 venerdì; giorni diversi alla stessa ora nella stessa serie.
+// shortcut: 45 minuti e 20 posti sono provvisori ([DA COMPLETARE] in README); cambiarli dal pannello, serie per serie.
+$serie = array(
+	array( 'Allenamento funzionale', $camigliano, 'Camigliano', '1', '19:30' ),
+	array( 'Allenamento funzionale', $camigliano, 'Camigliano', '3', '20:15' ),
+	array( 'Zumba', $camigliano, 'Camigliano', '2,5', '18:30' ),
+	array( 'Pilates', $camigliano, 'Camigliano', '2,4', '19:15' ),
+	array( 'Pilates', $camigliano, 'Camigliano', '2,4', '20:00' ),
+	array( 'Aerofantasy', $camigliano, 'Camigliano', '3', '19:30' ),
+	array( 'Aerofantasy', $camigliano, 'Camigliano', '5', '19:15' ),
+	array( 'HIIT GAG', $lunata, 'Lunata', '1', '21:00' ),
+	array( 'Step GAG', $lunata, 'Lunata', '2', '19:00' ),
+	array( 'Zumba', $lunata, 'Lunata', '2,4', '20:00' ),
+	array( 'GAG', $lunata, 'Lunata', '4', '19:00' ),
+	array( 'Tonificazione', $lunata, 'Lunata', '4', '20:45' ),
+);
+global $wpdb;
+foreach ( $serie as list( $corso, $luogo, $paese, $giorni, $ora ) ) {
+	$nome   = "$corso a $paese";
+	$inizio = "$ora:00";
+	$fine   = gmdate( 'H:i:s', strtotime( "2000-01-01 $inizio" ) + 45 * MINUTE_IN_SECONDS );
+	// Già creata: non la tocco, per non perdere le prenotazioni.
+	if ( $wpdb->get_var( $wpdb->prepare( 'SELECT event_id FROM ' . EM_EVENTS_TABLE . " WHERE event_type = 'recurring' AND event_name = %s AND event_start_time = %s", $nome, $inizio ) ) ) {
+		WP_CLI::log( "$nome $ora: c'è già" );
+		continue;
+	}
+	$e = new EM_Event();
+	$e->event_name       = $nome;
+	$e->post_content     = "Lezione di $corso nella palestra di $paese. [DA COMPLETARE: durata delle lezioni e numero di posti]";
+	$e->event_type       = 'recurring';
+	$e->event_start_date = '2026-12-01';
+	$e->event_end_date   = '2027-04-30';
+	$e->event_start_time = $inizio;
+	$e->event_end_time   = $fine;
+	$e->location_id      = $luogo;
+	$e->event_rsvp       = 1;
+	$e->event_spaces     = 20;
+	$e->post_status      = 'publish';
+	$e->force_status     = 'publish';
+	$e->get_recurrence_sets()->add_empty_set();
+	$r             = $e->get_recurrence_set();
+	$r->start_date = '2026-12-01';
+	$r->end_date   = '2027-04-30';
+	$r->start_time = $inizio;
+	$r->end_time   = $fine;
+	$r->freq       = 'weekly';
+	$r->interval   = 1;
+	$r->byday      = $giorni;
+	$r->duration   = 0;
 	$e->get_tickets()->tickets[] = new EM_Ticket( array( 'ticket_name' => 'Posto', 'ticket_spaces' => 20, 'ticket_price' => 0 ) );
+	if ( ! $e->save() ) {
+		WP_CLI::error( "$nome $ora: " . implode( ', ', $e->get_errors() ) );
+	}
+	// Da codice Events Manager 7 non copia il posto sulle lezioni (lo fa solo dal pannello): lo aggiungo io, collegato a quello della serie.
+	// e lascia le lezioni senza stato attivo, cioè non prenotabili.
+	$wpdb->update( EM_EVENTS_TABLE, array( 'event_active_status' => 1 ), array( 'recurrence_set_id' => $r->recurrence_set_id ) );
+	$padre = reset( $e->get_tickets()->tickets );
+	foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT event_id FROM ' . EM_EVENTS_TABLE . ' WHERE recurrence_set_id = %d', $r->recurrence_set_id ) ) as $lezione ) {
+		$t = new EM_Ticket( array( 'event_id' => (int) $lezione, 'ticket_name' => 'Posto', 'ticket_spaces' => 20, 'ticket_price' => 0, 'ticket_status' => 1, 'ticket_parent' => $padre->ticket_id ) );
+		if ( ! $t->save() ) {
+			WP_CLI::error( "$nome $ora: posto della lezione $lezione non salvato" );
+		}
+	}
+	$n     = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . EM_EVENTS_TABLE . ' WHERE recurrence_set_id = %d', $r->recurrence_set_id ) );
+	$prima = $wpdb->get_var( $wpdb->prepare( 'SELECT event_id FROM ' . EM_EVENTS_TABLE . ' WHERE recurrence_set_id = %d ORDER BY event_start LIMIT 1', $r->recurrence_set_id ) );
+	$posti = $prima ? em_get_event( $prima )->get_spaces() : 0;
+	if ( ! $n || 20 !== $posti ) {
+		WP_CLI::error( "$nome $ora: $n lezioni, posti sulla prima $posti" );
+	}
+	WP_CLI::log( "$nome $ora ($giorni): $n lezioni da $posti posti" );
 }
-if ( ! $e->save() ) {
-	WP_CLI::error( 'Lezione: ' . implode( ', ', $e->get_errors() ) );
-}
-WP_CLI::success( "Lezione di prova {$e->event_id}, posti " . $e->get_spaces() );
+WP_CLI::success( 'Prenotazioni pronte.' );
