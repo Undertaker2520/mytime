@@ -164,8 +164,28 @@ $avvisi = '<!-- wp:query {"queryId":1,"query":{"perPage":3,"pages":0,"offset":0,
 <!-- /wp:query -->
 
 ';
-// Gli stessi pulsanti dell'invito (Chiama e WhatsApp per ogni numero), per la scheda di Contatti.
-$bottoni_contatti = '<!-- wp:buttons -->' . explode( '<!-- /wp:buttons -->', explode( '<!-- wp:buttons -->', $invito, 2 )[1] )[0] . "<!-- /wp:buttons -->\n\n";
+// Contatti: per ogni numero, Chiama e WhatsApp (l'invito a fine pagina ha solo Chiama e Scrivi).
+$bottoni_contatti = '
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+	<!-- wp:button -->
+	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393472177602">Chiama 347 2177602</a></div>
+	<!-- /wp:button -->
+
+	<!-- wp:button {"className":"is-style-outline"} -->
+	<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393472177602?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 347 2177602</a></div>
+	<!-- /wp:button -->
+
+	<!-- wp:button -->
+	<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393451584374">Chiama 345 1584374</a></div>
+	<!-- /wp:button -->
+
+	<!-- wp:button {"className":"is-style-outline"} -->
+	<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393451584374?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 345 1584374</a></div>
+	<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+';
 function mt_scheda_contatti( $interno ) {
 	return "<!-- wp:group {\"className\":\"mt-scheda-contatti\",\"backgroundColor\":\"accent-2\",\"style\":{\"border\":{\"radius\":\"16px\"},\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"var:preset|spacing|40\",\"left\":\"var:preset|spacing|40\",\"right\":\"var:preset|spacing|40\"}}}} -->\n<div class=\"wp-block-group mt-scheda-contatti has-accent-2-background-color has-background\" style=\"border-radius:16px;padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)\">$interno</div>\n<!-- /wp:group -->\n\n";
 }

@@ -3,7 +3,7 @@
  * Title: Invito a contattarci
  * Slug: mytime/invito-contatti
  * Categories: mytime, call-to-action
- * Description: Fine pagina: invito, email e Instagram a sinistra; a destra, per ogni numero, i pulsanti Chiama e WhatsApp affiancati.
+ * Description: Fine pagina: invito, email e Instagram a sinistra; a destra i pulsanti Chiama e Scrivi (WhatsApp) sul 347 2177602. Tutti e due i numeri sono nel piè di pagina e in Contatti.
  */
 ?>
 <!-- wp:group {"align":"full","backgroundColor":"accent-2","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
@@ -22,12 +22,7 @@
 
 			<!-- wp:paragraph -->
 			<p>Email: <a href="mailto:mytime.asd@libero.it">mytime.asd@libero.it</a><br>Instagram: <a href="https://www.instagram.com/mytime.sd/">@mytime.sd</a></p>
-			<!-- /wp:paragraph -->
-
-			<!-- wp:paragraph {"fontSize":"small"} -->
-			<p class="has-small-font-size">[DA COMPLETARE: a chi corrispondono i due numeri di telefono]</p>
-			<!-- /wp:paragraph -->
-		</div>
+			<!-- /wp:paragraph -->		</div>
 		<!-- /wp:column -->
 
 		<!-- wp:column {"verticalAlignment":"center"} -->
@@ -35,19 +30,11 @@
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393472177602">Chiama 347 2177602</a></div>
+				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393472177602">Chiama</a></div>
 				<!-- /wp:button -->
 
 				<!-- wp:button {"className":"is-style-outline"} -->
-				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393472177602?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 347 2177602</a></div>
-				<!-- /wp:button -->
-
-				<!-- wp:button -->
-				<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tel:+393451584374">Chiama 345 1584374</a></div>
-				<!-- /wp:button -->
-
-				<!-- wp:button {"className":"is-style-outline"} -->
-				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393451584374?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">WhatsApp 345 1584374</a></div>
+				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://wa.me/393472177602?text=Ciao%21%20Vorrei%20informazioni%20sui%20corsi">Scrivi</a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
