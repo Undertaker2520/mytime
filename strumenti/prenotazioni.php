@@ -34,7 +34,8 @@ foreach ( array(
 	'dbem_bookings_registration_disable'  => 0,
 	'dbem_bookings_double'                => 0,
 	'dbem_bookings_user_cancellation'     => 1,
-	'dbem_search_form_geo'                => 0, // niente ricerca "Vicino a…": usa Google
+	'dbem_search_form_geo'                => 0, // niente ricerca "Vicino a…" (semplice e avanzata): usa Google
+	'dbem_search_form_geo_advanced'       => 0,
 	'dbem_gmap_is_active'                 => 0, // niente Google Maps: nessuna risorsa di terze parti (la mappa nostra è in Contatti)
 	'dbem_bookings_currency'              => 'EUR',
 	'dbem_time_format'                    => 'H:i',
