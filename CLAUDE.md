@@ -15,7 +15,7 @@ Nicholas lavora a tempo pieno e sta preparando due esami universitari (gennaio�
 - **WordPress** (ultima versione stabile), con un **tema a blocchi** personalizzato: child theme di Twenty Twenty-Five, oppure un tema a blocchi minimale scritto da zero. Niente page builder (Elementor, Divi e simili).
 - Stile definito in `theme.json`: palette, tipografia, spaziature. CSS aggiuntivo al minimo.
 - **Pattern di blocchi** riutilizzabili per le parti ripetute: "Scheda corso", "Scheda sede", "Tabella orari", "Apertura", "Invito a contattarci". L'editor inserisce un pattern e cambia solo i testi.
-- **Plugin**: il minimo indispensabile, ognuno da proporre e motivare prima di installarlo. Candidati: Two Factor (2FA per gli account), un plugin di backup (es. UpdraftPlus). **Niente moduli**: il sito non raccoglie iscrizioni, pagamenti o dati personali (decisione dell'associazione).
+- **Plugin**: il minimo indispensabile, ognuno da proporre e motivare prima di installarlo. Candidati: Two Factor (2FA per gli account), un plugin di backup (es. UpdraftPlus). **Prenota online** (decisione di Nicholas, 2026-11-29, che sostituisce il precedente "niente moduli"): plugin **Events Manager** per prenotare le lezioni, con registrazione degli utenti (ruolo base, senza pannello), conferma via email, disdetta, consenso privacy alla registrazione, minori prenotati da un genitore, antispam senza servizi esterni. Niente pagamenti online. Nessuna finestra cookie: solo cookie tecnici, spiegati nella Privacy. Niente widget di "accessibilità": il sito resta WCAG AA e avrà una dichiarazione di accessibilità.
 - Font **self-hosted** (dichiarati in `theme.json`), mai Google Fonts da CDN. Nessuna risorsa di terze parti: niente embed di Instagram, Facebook o Google Maps (solo link), niente analytics, nessun cookie di profilazione. Così il sito non richiede banner cookie.
 - Eccezione (decisione di Nicholas, 2026-11-15): nelle pagine Corsi, Sedi e orari e Contatti una mappa interattiva per calcolare la distanza dalle palestre (Corsi e Sedi e orari aggiunte da Nicholas il 2026-11-21). Leaflet è servito dal tema; la mappa è sempre visibile (tessere da OpenStreetMap all'apertura di quelle pagine), la ricerca indirizzi (Nominatim) parte solo quando il visitatore cerca; il JavaScript si carica solo nelle pagine con la mappa; la Privacy lo spiega.
 - Sviluppo in locale con **LocalWP** sul PC personale di Nicholas (Windows). Il tema vive in un repository Git privato.
@@ -51,9 +51,10 @@ Pagine (menu in quest'ordine):
 1. **Home**: apertura con il motto, anteprima dei corsi, le due sedi, le "altre proposte", invito a contattarci.
 2. **Corsi**: una scheda per corso (pattern "Scheda corso").
 3. **Sedi e orari**: le due palestre con indirizzo e link a Google Maps, tabella degli orari per sede e giorno (pattern "Tabella orari").
-4. **Iscrizioni e costi**: come funzionano i corsi comunali, tariffe, come iscriversi (contattando l'associazione: niente iscrizioni online).
+4. **Iscrizioni e costi**: come funzionano i corsi comunali, tariffe, come iscriversi (contattando l'associazione oppure con Prenota online).
 5. **Contatti**: telefoni, WhatsApp, email, Instagram, Facebook.
 6. **Privacy** (nel piè di pagina): informativa breve, titolare l'associazione, nessun cookie di profilazione. Da far verificare.
+Pagine fuori menu (2026-11-29): **Fit & Walk**, **My Time Focus**, **My Time Performance**, una per ciascuna delle "altre proposte", raggiunte dal link "Scopri di più" nelle card della Home.
 
 Piè di pagina: nome dell'associazione, codice fiscale, contatti, link social, "Sito realizzato da Nicholas Barsanti" con link a https://nicholasbarsanti.it.
 
@@ -120,7 +121,7 @@ Corsi attivi: Zumba, Pilates, Aerofantasy, Allenamento funzionale, GAG (gambe, a
 ### Iscrizioni e costi
 - I corsi fanno parte dei **corsi sportivi comunali del Comune di Capannori**: durano 7 mesi, **dal 1° ottobre al 30 aprile**.
 - Tariffe comunali 2026-2027: da 140 a 180 € a seconda della fascia (ragazzi, adulti, over 65); eventuale mese di proroga fino a 28 €. Tariffe specifiche di My Time: [DA COMPLETARE].
-- Iscrizione: contattando direttamente l'associazione (telefono, WhatsApp, email). **Il sito non raccoglie iscrizioni né pagamenti.** Documenti richiesti (es. certificato medico): [DA COMPLETARE].
+- Iscrizione: contattando direttamente l'associazione (telefono, WhatsApp, email). Oppure con **Prenota online** (posto a lezione; niente pagamenti sul sito). Documenti richiesti (es. certificato medico): [DA COMPLETARE].
 - Link alla pagina del Comune: https://www.comune.capannori.lu.it/notizia/giovedi-1-ottobre-iniziano-i-corsi-sportivi-comunali-2026-2027-iscrizioni-aperte/
 
 ## Regole di lavoro

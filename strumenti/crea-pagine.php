@@ -103,9 +103,18 @@ function mt_mini_corso( $nome, $ancora, $foto, $sedi ) {
 	return "<!-- wp:group {\"className\":\"mt-mini-corso\"} -->\n<div class=\"wp-block-group mt-mini-corso\">" . mt_img( mt_foto( $foto ), 'medium' )
 		. mt_h( "<a href=\"/corsi/#$ancora\">$nome</a>", 3 ) . mt_p( $sedi, true ) . "</div>\n<!-- /wp:group -->\n\n";
 }
-function mt_proposta( $titolo, $testo ) {
+// Card in Home con "Scopri di più" verso la pagina dedicata (il nome del corso è letto solo dai lettori di schermo).
+function mt_proposta( $titolo, $testo, $slug ) {
+	$testo .= "</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph {\"className\":\"mt-scopri\"} -->\n<p class=\"mt-scopri\"><a href=\"/$slug/\">Scopri di più<span class=\"screen-reader-text\"> su $titolo</span></a>";
 	return "<!-- wp:group {\"className\":\"mt-proposta\",\"backgroundColor\":\"accent-2\",\"style\":{\"border\":{\"radius\":\"16px\"},\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"var:preset|spacing|40\",\"left\":\"var:preset|spacing|40\",\"right\":\"var:preset|spacing|40\"}}}} -->\n<div class=\"wp-block-group mt-proposta has-accent-2-background-color has-background\" style=\"border-radius:16px;padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)\">"
 		. mt_h( $titolo, 3 ) . mt_p( $testo ) . "</div>\n<!-- /wp:group -->\n\n";
+}
+// Pagina di una delle "Altre proposte": presentazione e le informazioni ancora da avere dall'associazione.
+function mt_pagina_proposta( $intro, $dove_quando ) {
+	return mt_p( $intro )
+		. mt_h( 'Dove e quando' ) . mt_p( $dove_quando )
+		. mt_h( 'Per chi' ) . mt_p( '[DA COMPLETARE: a chi è rivolta, età e livello]' )
+		. mt_h( 'Costi' ) . mt_p( '[DA COMPLETARE]' );
 }
 
 // Dati: gli stessi pubblicati sul sito. Gli orari sono anche nelle tabelle delle sedi.
@@ -195,9 +204,9 @@ $pagine = array(
 		. mt_pattern( 'manifesto' )
 		. mt_h( 'Dove ci trovi' ) . mt_griglia( $sede_c . $sede_l, 2, '20rem' ) . mt_bottone( 'Vedi tutti gli orari', '/sedi-e-orari/', true )
 		. mt_h( 'Altre proposte' ) . mt_griglia(
-			mt_proposta( 'Fit &amp; Walk', 'Allenamenti in gruppo sulle Mura di Lucca, con al centro la camminata e cuffie collegate tra loro. [DA COMPLETARE: giorni, orari e punto di ritrovo]' )
-			. mt_proposta( 'My Time Focus', 'Allenamento in piccoli gruppi, da 3 a 6 persone, personalizzato.' )
-			. mt_proposta( 'My Time Performance', 'Per aumentare e migliorare le proprie capacità. [DA COMPLETARE: dettagli]' ),
+			mt_proposta( 'Fit &amp; Walk', 'Allenamenti in gruppo sulle Mura di Lucca, con al centro la camminata e cuffie collegate tra loro. [DA COMPLETARE: giorni, orari e punto di ritrovo]', 'fit-and-walk' )
+			. mt_proposta( 'My Time Focus', 'Allenamento in piccoli gruppi, da 3 a 6 persone, personalizzato.', 'my-time-focus' )
+			. mt_proposta( 'My Time Performance', 'Per aumentare e migliorare le proprie capacità. [DA COMPLETARE: dettagli]', 'my-time-performance' ),
 			3,
 			'16rem'
 		)
@@ -249,6 +258,9 @@ $pagine = array(
 			)
 		),
 	),
+	'fit-and-walk'        => array( 'Fit & Walk', mt_pagina_proposta( 'Allenamenti in gruppo sulle Mura di Lucca, con al centro la camminata e cuffie collegate tra loro.', '[DA COMPLETARE: giorni, orari e punto di ritrovo sulle Mura]' ) . $invito ),
+	'my-time-focus'       => array( 'My Time Focus', mt_pagina_proposta( 'Allenamento in piccoli gruppi, da 3 a 6 persone, personalizzato.', '[DA COMPLETARE: dove e quando]' ) . $invito ),
+	'my-time-performance' => array( 'My Time Performance', mt_pagina_proposta( 'Per aumentare e migliorare le proprie capacità. [DA COMPLETARE: dettagli]', '[DA COMPLETARE: dove e quando]' ) . $invito ),
 );
 
 foreach ( $pagine as $slug => list( $titolo, $contenuto ) ) {

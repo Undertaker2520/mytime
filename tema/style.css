@@ -528,6 +528,20 @@ Text Domain: mytime
 footer .mt-logo img {
 	width: 72px;
 }
+/* Altre proposte: "Scopri di più" in fondo alla card, alla stessa altezza in tutte. */
+.mt-proposta {
+	display: flex;
+	flex-direction: column;
+}
+.mt-proposta > .mt-scopri {
+	margin-top: auto;
+	padding-top: 0.5rem;
+	font-weight: 700;
+}
+.mt-scopri a::after {
+	content: " →" / ""; /* freccia solo decorativa */
+}
+
 /* Colonne del piè di pagina: titoletto e testo con la stessa distanza in tutte e tre. */
 .mt-footer-colonne .wp-block-column > * + * {
 	margin-block-start: 0.5rem;
