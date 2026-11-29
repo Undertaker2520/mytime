@@ -112,8 +112,17 @@ Fatto:
 - Events Manager 7.7.1 installato e attivo.
 - Script e stili di Events Manager solo nelle sue pagine e negli eventi: `wp option update dbem_js_limit 1` e `wp option update dbem_css_limit 1` (le stesse impostazioni sono in Eventi → Impostazioni → Generali → Ottimizzazione). Senza, jQuery si carica su tutto il sito. Da ripetere su OVH.
 
+- `strumenti/prenotazioni.php` (solo in locale, si può rilanciare): pagine **Prenota online** (`/prenota/`, elenco delle lezioni) e **Le mie prenotazioni**, le due palestre come luoghi, una lezione di prova (Zumba a Lunata, 1° dicembre 2026, 20 posti provvisori). Impostazioni: prenotazioni confermate subito, un solo tipo di posto ("Posto", gratuito), account creato prenotando (ruolo Sottoscrittore, senza pannello), niente doppie prenotazioni, disdetta libera, **Google Maps spento**, euro, ore 24, date in italiano. Traduzione italiana installata (`wp language plugin install events-manager it_IT`).
+- Prova completa riuscita: Prenota → modulo con nome, telefono, email e consenso privacy → prenotazione confermata, account creato, posti da 20 a 19.
+
+Problemi trovati, da risolvere nelle prossime sessioni:
+- La nuova finestra di prenotazione di Events Manager 7 ha testi ancora in inglese ("Book now", "Complete booking", "places left", "Your booking is confirmed", "Booking details"): tradurli con un filtro `gettext` nel tema.
+- Grafica: pulsanti blu e riquadri bianchi del plugin da portare ai colori del sito; pagina della lezione da impaginare.
+- Durata delle lezioni e numero di posti: [DA COMPLETARE] (la prova usa 60 minuti e 20 posti).
+- Email di conferma: verificarle in Mailpit (Local) e poi da OVH.
+
 Da fare, una sessione alla volta:
-1. Pagine di Events Manager (eventi, prenotazioni, account), lezioni ricorrenti per ogni corso con i posti disponibili, email di conferma in italiano.
+1. Lezioni ricorrenti per ogni corso (dal pannello: Eventi → Aggiungi evento → Ricorrente), testi della finestra di prenotazione in italiano, email di conferma.
 2. Registrazione: ruolo base senza pannello, casella di consenso privacy, casella "prenoto per un minore come genitore", antispam con campo nascosto. Privacy riscritta (dati raccolti, finalità, conservazione, cancellazione) e cookie tecnici spiegati.
 3. Pulsante "Prenota online" accanto a Chiama e Scrivi (apertura, invito, Contatti, barra su telefono) e grafica delle pagine di prenotazione.
 4. Controlli: Lighthouse sulle pagine di prenotazione, dichiarazione di accessibilità, invio delle email da OVH, 2FA per amministratore ed editori.
