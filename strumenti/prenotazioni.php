@@ -44,6 +44,30 @@ foreach ( array(
 	update_option( $opzione, $valore );
 }
 
+// Email all'utente, in italiano semplice e firmate dall'associazione (non dall'amministratore).
+// Il benvenuto non contiene la password: si sceglie con il link "password dimenticata".
+$mie   = home_url( '/le-mie-prenotazioni/' );
+$firma = "\n\nA presto!\nASD MyTime\nTelefono e WhatsApp: Fabiana 347 2177602 · Thomas 345 1584374";
+foreach ( array(
+	'dbem_bookings_email_confirmed_subject'    => 'Prenotazione confermata: #_EVENTNAME',
+	'dbem_bookings_email_confirmed_body'       => "Ciao #_BOOKINGNAME,\nla tua prenotazione è confermata.\n\nLezione: #_EVENTNAME\nQuando: #_EVENTDATES, #_EVENTTIMES\nDove: #_BOOKINGLOCATION\nPosti: #_BOOKINGSPACES\n\nSe non puoi venire, disdici da qui: $mie$firma",
+	'dbem_bookings_email_cancelled_subject'    => 'Prenotazione disdetta: #_EVENTNAME',
+	'dbem_bookings_email_cancelled_body'       => "Ciao #_BOOKINGNAME,\nla tua prenotazione per #_EVENTNAME (#_EVENTDATES, #_EVENTTIMES) è stata disdetta.\n\nPer prenotare un'altra lezione: " . home_url( '/prenota/' ) . $firma,
+	'dbem_bookings_email_registration_subject' => 'Il tuo account su ASD MyTime',
+	'dbem_bookings_email_registration_body'    => "Ciao,\nprenotando hai creato un account sul sito di ASD MyTime con il nome utente %username%.\n\nPer scegliere la tua password apri questo link e scrivi la tua email: " . wp_lostpassword_url() . "\n\nCon l'account vedi e disdici le tue prenotazioni qui: $mie$firma",
+) as $opzione => $valore ) {
+	update_option( $opzione, $valore );
+}
+// Niente pubblicità del plugin in fondo alle email.
+global $wpdb;
+foreach ( $wpdb->get_col( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE 'dbem\_%email%body'" ) as $opzione ) {
+	$testo = (string) get_option( $opzione );
+	$pulito = preg_replace( '#[\s\-]*(<br\s*/?>[\s\-]*)*Powered by Events Manager - https://wp-events-plugin\.com\s*$#', '', $testo );
+	if ( $pulito !== $testo ) {
+		update_option( $opzione, $pulito );
+	}
+}
+
 // Le due palestre.
 function mt_luogo( $nome, $indirizzo, $citta, $lat, $lon ) {
 	global $wpdb;

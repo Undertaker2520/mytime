@@ -115,14 +115,18 @@ Fatto:
 - `strumenti/prenotazioni.php` (solo in locale, si può rilanciare): pagine **Prenota online** (`/prenota/`, elenco delle lezioni) e **Le mie prenotazioni**, le due palestre come luoghi, una lezione di prova (Zumba a Lunata, 1° dicembre 2026, 20 posti provvisori). Impostazioni: prenotazioni confermate subito, un solo tipo di posto ("Posto", gratuito), account creato prenotando (ruolo Sottoscrittore, senza pannello), niente doppie prenotazioni, disdetta libera, **Google Maps spento**, euro, ore 24, date in italiano. Traduzione italiana installata (`wp language plugin install events-manager it_IT`).
 - Prova completa riuscita: Prenota → modulo con nome, telefono, email e consenso privacy → prenotazione confermata, account creato, posti da 20 a 19.
 
-Problemi trovati, da risolvere nelle prossime sessioni:
-- La nuova finestra di prenotazione di Events Manager 7 ha testi ancora in inglese ("Book now", "Complete booking", "places left", "Your booking is confirmed", "Booking details"): tradurli con un filtro `gettext` nel tema.
-- Grafica: pulsanti blu e riquadri bianchi del plugin da portare ai colori del sito; pagina della lezione da impaginare.
-- Durata delle lezioni e numero di posti: [DA COMPLETARE] (la prova usa 60 minuti e 20 posti).
-- Email di conferma: verificarle in Mailpit (Local) e poi da OVH.
+Sessione 2 (2026-11-29):
+- **12 serie settimanali, 350 lezioni** dal 1° dicembre 2026 al 30 aprile 2027, le stesse delle tabelle orari; giorni diversi alla stessa ora nella stessa serie (es. Zumba a Camigliano martedì e venerdì 18:30). Chi prenota apre la serie, sceglie la data dal calendario e conferma.
+- Da codice Events Manager 7 non copia il posto sulle lezioni e le lascia "non attive": lo script le attiva e aggiunge il posto a ciascuna (vedi i commenti in `strumenti/prenotazioni.php`). Dal pannello invece lo fa da solo.
+- Frasi della finestra di prenotazione non ancora tradotte: tradotte nel tema (filtro `gettext_events-manager` in `functions.php`).
+- Spente anche le ricerche "Vicino a…" (usano Google): nessuna richiesta esterna sulle pagine di prenotazione.
+- Email all'utente riscritte (conferma, disdetta, benvenuto) e firmate ASD MyTime; **il benvenuto non manda più la password**, ma il link per sceglierla; tolto "Powered by Events Manager". Verificate in Mailpit.
+- [DA COMPLETARE] durata delle lezioni e numero di posti: oggi 45 minuti e 20 posti, provvisori.
+- Le notifiche all'associazione (nuova prenotazione, nuovo utente) vanno all'email dell'amministratore WordPress: su OVH impostare **mytime.asd@libero.it** in Impostazioni → Generali, oppure in Eventi → Impostazioni → Email.
+- In locale restano 3 prenotazioni e 3 utenti di prova (`prova@`, `prova2@`, `prova3@example.test`).
 
 Da fare, una sessione alla volta:
-1. Lezioni ricorrenti per ogni corso (dal pannello: Eventi → Aggiungi evento → Ricorrente), testi della finestra di prenotazione in italiano, email di conferma.
+1. ~~Lezioni ricorrenti, testi in italiano, email~~ fatto nella sessione 2.
 2. Registrazione: ruolo base senza pannello, casella di consenso privacy, casella "prenoto per un minore come genitore", antispam con campo nascosto. Privacy riscritta (dati raccolti, finalità, conservazione, cancellazione) e cookie tecnici spiegati.
 3. Pulsante "Prenota online" accanto a Chiama e Scrivi (apertura, invito, Contatti, barra su telefono) e grafica delle pagine di prenotazione.
 4. Controlli: Lighthouse sulle pagine di prenotazione, dichiarazione di accessibilità, invio delle email da OVH, 2FA per amministratore ed editori.
