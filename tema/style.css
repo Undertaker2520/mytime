@@ -19,6 +19,15 @@ Text Domain: mytime
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.2em;
 }
+/* Piè di pagina: link senza sottolineatura (si riconoscono dal grassetto), che torna al passaggio del mouse e con la tastiera. */
+.wp-site-blocks > footer a:where(:not(.wp-element-button)) {
+	font-weight: 700;
+	text-decoration: none;
+}
+.wp-site-blocks > footer a:where(:not(.wp-element-button)):is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--accent-1);
+}
 
 /* Contenitore unico di 1200 px (theme.json). I testi lunghi restano al massimo 70 caratteri per riga,
    allineati al bordo sinistro del contenitore invece che centrati. */
