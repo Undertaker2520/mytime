@@ -23,6 +23,17 @@ add_action(
 	}
 );
 
+// Contatore dei numeri grandi, solo nelle pagine con il pattern "Numeri" (oggi la Home).
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'mt-numero-cifra' ) ) {
+			$file = get_stylesheet_directory() . '/assets/js/contatore.js';
+			wp_enqueue_script( 'mytime-contatore', get_theme_file_uri( 'assets/js/contatore.js' ), array(), (string) filemtime( $file ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+	}
+);
+
 // Solo la prima immagine della pagina (la foto dell'Apertura o della prima scheda) si carica subito; le altre quando servono.
 add_filter(
 	'wp_omit_loading_attr_threshold',
