@@ -492,7 +492,7 @@ Text Domain: mytime
 .mt-fascia > p {
 	width: max-content;
 	margin: 0;
-	padding-inline-start: max(var(--wp--style--root--padding-left), (100vw - 1200px) / 2); /* "Zumba" parte allineato al contenuto, intero */
+	padding-inline: var(--wp--style--root--padding-left); /* parte vicino al bordo sinistro e finisce con lo stesso margine a destra */
 	white-space: nowrap;
 	font-size: clamp(1.5rem, 4vw, 3rem);
 	font-weight: 800;
@@ -629,7 +629,7 @@ footer .mt-logo img {
 }
 @keyframes mt-scorri {
 	to {
-		translate: -35% 0;
+		translate: min(0px, calc(100vw - 100% - 2rem)) 0; /* si ferma quando l'ultima parola è entrata tutta */
 	}
 }
 @keyframes mt-sali-cifra {
