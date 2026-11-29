@@ -34,6 +34,41 @@ add_action(
 	}
 );
 
+// Events Manager 7: la finestra di prenotazione nuova ha frasi non ancora tradotte in italiano. Si traducono qui finché non arriva la traduzione ufficiale.
+add_filter(
+	'gettext_events-manager',
+	function ( $tradotto, $testo ) {
+		static $it = array(
+			'Book now'                  => 'Prenota',
+			'Choose a date'             => 'Scegli la data',
+			'Choose a date and time'    => 'Scegli data e ora',
+			'Complete booking'          => 'Conferma la prenotazione',
+			'%1$d of %2$d places left'  => '%1$d posti liberi su %2$d',
+			'%d places left'            => '%d posti liberi',
+			'Thank you, %s'             => 'Grazie, %s',
+			'Your booking is confirmed' => 'La prenotazione è confermata',
+			'Booking details'           => 'Dettagli della prenotazione',
+			'Contact'                   => 'Contatto',
+			'Privacy policy'            => 'Privacy',
+			'Booking #%d'               => 'Prenotazione n. %d',
+		);
+		return ( $tradotto === $testo && isset( $it[ $testo ] ) ) ? $it[ $testo ] : $tradotto;
+	},
+	10,
+	2
+);
+add_filter(
+	'ngettext_events-manager',
+	function ( $tradotto, $singolare, $plurale, $n ) {
+		if ( '%d place left' === $singolare && ( $tradotto === $singolare || $tradotto === $plurale ) ) {
+			return 1 === (int) $n ? '%d posto libero' : '%d posti liberi';
+		}
+		return $tradotto;
+	},
+	10,
+	4
+);
+
 // Pagine di solo testo: colonna di lettura centrata (vedi style.css, .mt-pagina-testo).
 add_filter(
 	'body_class',
