@@ -103,6 +103,20 @@ tema/
 - I soci possono scegliere solo colori e dimensioni del tema (`custom: false`).
 - Gli orari sono sia nella scheda di ogni corso sia nella tabella della sede: quando cambiano vanno corretti in tutti e due i punti.
 
+## Prenota online (in corso)
+
+Piano approvato da Nicholas il 2026-11-29: plugin **Events Manager** (wordpress.org, gratuito) per prenotare le lezioni, registrazione degli utenti con ruolo base, conferma via email, disdetta, consenso privacy alla registrazione, minori prenotati da un genitore, antispam senza servizi esterni, niente pagamenti online.
+
+Fatto:
+- Events Manager 7.7.1 installato e attivo.
+- Script e stili di Events Manager solo nelle sue pagine e negli eventi: `wp option update dbem_js_limit 1` e `wp option update dbem_css_limit 1` (le stesse impostazioni sono in Eventi → Impostazioni → Generali → Ottimizzazione). Senza, jQuery si carica su tutto il sito. Da ripetere su OVH.
+
+Da fare, una sessione alla volta:
+1. Pagine di Events Manager (eventi, prenotazioni, account), lezioni ricorrenti per ogni corso con i posti disponibili, email di conferma in italiano.
+2. Registrazione: ruolo base senza pannello, casella di consenso privacy, casella "prenoto per un minore come genitore", antispam con campo nascosto. Privacy riscritta (dati raccolti, finalità, conservazione, cancellazione) e cookie tecnici spiegati.
+3. Pulsante "Prenota online" accanto a Chiama e Scrivi (apertura, invito, Contatti, barra su telefono) e grafica delle pagine di prenotazione.
+4. Controlli: Lighthouse sulle pagine di prenotazione, dichiarazione di accessibilità, invio delle email da OVH, 2FA per amministratore ed editori.
+
 ## Sicurezza
 
 ```
