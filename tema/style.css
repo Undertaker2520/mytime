@@ -634,8 +634,8 @@ footer .mt-logo img {
 		}
 		.mt-fascia > p {
 			animation: mt-scorri linear both;
-			animation-timeline: view();
-			animation-range: cover 50% cover 100%; /* ferma finché non arriva a metà schermo: all'apertura si legge tutta */
+			animation-timeline: scroll(root block);
+			animation-range: 0 1200px; /* parte dal primo scroll in cima alla pagina */
 		}
 		.mt-numero-cifra {
 			animation: mt-sali-cifra linear both;
